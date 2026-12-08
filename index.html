@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ========== THEMES ========== */
+  :root {
+    --bg: #06121f;
+    --bg2: #0a1d33;
+    --card: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.12);
+    --text: #e8f1f8;
+    --muted: #8fa6b8;
+    --accent: #1e90ff;
+    --accent2: #00e5c3;
+  }
+  
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(160deg, var(--bg), var(--bg2));
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background .5s;
+  }
+
+  /* animated background blobs */
+  .blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .35; z-index: -1; animation: float 14s ease-in-out infinite; }
+  .blob.b1 { width: 420px; height: 420px; background: var(--accent); top: -100px; left: -100px; }
+  .blob.b2 { width: 380px; height: 380px; background: var(--accent2); bottom: -120px; right: -80px; animation-delay: -6s; }
+  @keyframes float { 0%,100% { transform: translate(0,0) } 50% { transform: translate(40px,50px) } }
+
+  a { color: inherit; text-decoration: none; }
+  section { padding: 90px 8%; }
+  h2.title { font-size: 2.1rem; margin-bottom: 40px; text-align: center; }
+  h2.title span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ========== NAVBAR ========== */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 8%;
+    background: rgba(6,18,31,0.55); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-weight: 700; font-size: 1.3rem; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .links { display: flex; gap: 28px; align-items: center; }
+  .links a { font-size: .92rem; color: var(--muted); transition: .3s; }
+  .links a:hover { color: var(--accent2); }
+  .theme-btn {
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    border: 2px solid var(--border);
+    background: linear-gradient(135deg, #1e90ff 50%, #22c55e 50%);
+    transition: transform .3s;
+  }
+  .theme-btn:hover { transform: rotate(180deg) scale(1.1); }
+
+  /* ========== HERO ========== */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; gap: 50px; padding-top: 120px; flex-wrap: wrap-reverse; }
+  .hero-text { flex: 1; min-width: 300px; }
+  .hero-text .hi { color: var(--accent2); font-weight: 500; letter-spacing: 2px; }
+  .hero-text h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.15; margin: 10px 0; }
+  .hero-text h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .typing { font-size: 1.4rem; color: var(--muted); min-height: 2.2rem; }
+  .typing::after { content: '|'; margin-left: 3px; color: var(--accent2); animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0 } }
+  .hero-text p.desc { margin: 20px 0 30px; color: var(--muted); max-width: 520px; }
+  .btn {
+    display: inline-block; padding: 13px 30px; border-radius: 50px; font-weight: 500; cursor: pointer; border: none; font-size: .95rem; font-family: inherit;
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #04121a;
+    box-shadow: 0 8px 28px -8px var(--accent); transition: .3s;
+  }
+  .btn:hover { transform: translateY(-4px); box-shadow: 0 14px 34px -8px var(--accent2); }
+  .btn.outline { background: transparent; color: var(--text); border: 2px solid var(--accent); box-shadow: none; margin-left: 12px; }
+  .btn.outline:hover { background: var(--accent); color: #04121a; }
+
+  .hero-img { flex: 0 0 auto; position: relative; }
+  .hero-img .ring {
+    width: 330px; height: 330px; border-radius: 50%; padding: 6px;
+    background: conic-gradient(var(--accent), var(--accent2), var(--accent));
+    animation: spin 8s linear infinite;
+    box-shadow: 0 0 70px -10px var(--accent);
+  }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  .hero-img .photo {
+    position: absolute; inset: 6px; border-radius: 50%; overflow: hidden; background: var(--bg2);
+  }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ========== ABOUT / SKILLS ========== */
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+  .glass {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px;
+    backdrop-filter: blur(10px); transition: .35s;
+  }
+  .glass:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 18px 40px -18px var(--accent); }
+  .glass h3 { margin-bottom: 12px; color: var(--accent2); }
+  .glass p { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { padding: 7px 16px; border-radius: 50px; font-size: .85rem; border: 1px solid var(--accent); background: rgba(255,255,255,.04); transition: .3s; }
+  .chip:hover { background: var(--accent); color: #04121a; }
+
+  /* ========== PROJECTS ========== */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
+  .project { display: block; position: relative; overflow: hidden; cursor: pointer; }
+  .project .num { font-size: 3rem; font-weight: 700; opacity: .12; position: absolute; top: 10px; right: 20px; }
+  .project .icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .project h3 { margin-bottom: 8px; }
+  .project .tags { margin: 14px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .project .tags span { font-size: .75rem; padding: 4px 12px; border-radius: 50px; background: rgba(255,255,255,.07); color: var(--accent2); }
+  .project .go { font-size: .9rem; color: var(--accent2); font-weight: 500; }
+  .project .go::after { content: ' →'; transition: .3s; display: inline-block; }
+  .project:hover .go::after { transform: translateX(8px); }
+
+  /* ========== INTERNSHIPS (timeline) ========== */
+.timeline { position: relative; max-width: 800px; margin: 0 auto; padding-left: 34px; }
+.timeline::before {
+  content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 3px; border-radius: 3px;
+  background: linear-gradient(var(--accent), var(--accent2));
+}
+.t-item { position: relative; margin-bottom: 30px; }
+.t-item::before {
+  content: ''; position: absolute; left: -34px; top: 30px; width: 19px; height: 19px; border-radius: 50%;
+  background: var(--bg); border: 4px solid var(--accent2); box-shadow: 0 0 16px var(--accent2);
+}
+.t-item .date { display: inline-block; font-size: .78rem; padding: 4px 14px; border-radius: 50px; background: rgba(255,255,255,.07); color: var(--accent2); margin-bottom: 10px; }
+.t-item h3 { margin-bottom: 2px; color: var(--text); }
+.t-item .company { color: var(--accent2); font-weight: 500; font-size: .95rem; margin-bottom: 10px; }
+.t-item ul { padding-left: 18px; color: var(--muted); }
+.t-item li { margin-bottom: 4px; }
+
+/* ========== CERTIFICATIONS ========== */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.cert { display: block; text-align: center; cursor: pointer; }
+.cert .icon { font-size: 2.6rem; margin-bottom: 10px; }
+.cert h3 { font-size: 1.05rem; color: var(--text); margin-bottom: 4px; }
+.cert .issuer { color: var(--accent2); font-size: .88rem; font-weight: 500; }
+.cert .year { color: var(--muted); font-size: .8rem; margin: 4px 0 12px; }
+.cert .go { font-size: .85rem; color: var(--accent2); font-weight: 500; }
+.cert .go::after { content: ' →'; display: inline-block; transition: .3s; }
+.cert:hover .go::after { transform: translateX(8px); }
+
+
+  /* ========== RESUME BOX ========== */
+  .resume-wrap { display: flex; justify-content: center; }
+  .resume-box {
+    width: 100%; max-width: 520px; text-align: center; cursor: pointer; padding: 50px 30px;
+    background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    border: 2px dashed var(--accent); border-radius: 24px; transition: .4s;
+  }
+  .resume-box:hover { transform: scale(1.04); border-style: solid; box-shadow: 0 0 50px -12px var(--accent); }
+  .resume-box .doc { font-size: 3.6rem; }
+  .resume-box h3 { margin: 10px 0 6px; font-size: 1.5rem; }
+  .resume-box p { color: var(--muted); }
+
+  /* modal */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.75); backdrop-filter: blur(6px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal.open { display: flex; animation: fade .3s; }
+  @keyframes fade { from { opacity: 0 } }
+  .modal-box { width: 100%; max-width: 900px; height: 90vh; background: var(--bg2); border: 1px solid var(--accent); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid var(--border); }
+  .modal-head .actions { display: flex; gap: 14px; align-items: center; }
+  .modal-head a { color: var(--accent2); font-size: .9rem; }
+  .close { background: none; border: none; color: var(--text); font-size: 1.8rem; cursor: pointer; }
+  .close:hover { color: var(--accent2); }
+  .modal-box iframe { flex: 1; width: 100%; border: none; background: #fff; }
+
+  /* ========== CONTACT ========== */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 30px; }
+  .socials { display: flex; justify-content: center; gap: 18px; margin-top: 30px; flex-wrap: wrap; }
+  .socials a { padding: 11px 24px; border-radius: 50px; border: 1px solid var(--border); background: var(--card); transition: .3s; }
+  .socials a:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-4px); }
+  footer { text-align: center; padding: 24px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(40px); transition: 0.8s; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 700px) {
+    .links a:not(.theme-btn) { display: none; }
+    .hero-img .ring { width: 250px; height: 250px; }
+    .hero { justify-content: center; text-align: center; }
+    .btn.outline { margin: 12px 0 0; }
+  }
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<!-- ========== NAVBAR ========== -->
+<nav>
+  <div class="logo">Monika Madhesh</div>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#internships">Internships</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+    <button class="theme-btn" id="themeBtn" title="Change theme"></button>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="hi">HELLO, I'M</p>
+    <h1><span>Monika Madhesh</span></h1>
+    <div class="typing" id="typing"></div>
+    <p class="desc">I'm a final year B.Tech Artificial Intelligence and Data Science student who loves building data-driven solutions. Currently looking for an internship to grow my skills</p>
+    <a href="#projects" class="btn">View Projects</a>
+    <a href="#resume" class="btn outline">My Resume</a>
+  </div>
+  <div class="hero-img">
+    <div class="ring"></div>
+    <div class="photo">
+      
+      <img src="profile.png" alt="My photo" onerror="this.src='https://via.placeholder.com/400x400/0a1d33/1e90ff?text=Your+Photo'">
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <h2 class="title reveal">About <span>Me</span></h2>
+  <div class="about-grid">
+    <div class="glass reveal">
+      <h3>Who am I?</h3>
+      <p>I'm a enthusiatic data analyst with a passion for creating impactful solutions.</p>
+    </div>
+    <div class="glass reveal">
+      <h3>My Skills</h3>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">Git &amp; GitHub</span>
+        <span class="chip">Excel</span>
+        <span class="chip">SQL</span>
+        <span class="chip">Tableau</span>
+        <span class="chip">Power BI</span>
+        <span class="chip">HTML</span>
+        <span class="chip">CSS</span>
+        <span class="chip">JavaScript</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects">
+  <h2 class="title reveal">My <span>Projects</span></h2>
+  <div class="projects-grid">
+
+    <!-- 👇 href la unga GitHub project link podunga -->
+    <a class="glass project reveal" href="https://github.com/monikamadesh/hr-attrition-analysis" target="_blank" rel="noopener">
+      <span class="num">01</span>
+      <div class="icon">📊</div>
+      <h3>HR_Attrition_Analysis</h3>
+      <p>Built an interactive Excel dashboard (PivotTables, slicers, formulas) on 1,470 employee records, finding that overtime workers leave at 3x 
+the rate of others (30.5% vs 10.4%) and recommending retention actions for high-risk roles and new joiners. </p>
+      <div class="tags"><span>Python</span><span>Excel</span><span>EDA Process using Python</span></div>
+      <span class="go">View on GitHub</span>
+    </a>
+
+    <a class="glass project reveal" href="https://estate-pulse-tau.vercel.app" target="_blank" rel="noopener">
+      <span class="num">02</span>
+      <div class="icon">💡</div>
+      <h3>Climate-Aware Fairness-Driven Real Estate Valuation System </h3>
+      <p>A data-driven system that incorporates climate factors and fairness considerations into real estate valuation models.</p>
+      <div class="tags"><span>Python</span><span>Machine Learning</span><span>Streamlit</span></div>
+      <span class="go">View on GitHub</span>
+    </a>
+    
+    <a class="glass project reveal" href="https://github.com/monikamadesh/hr-attrition-analysis" target="_blank" rel="noopener">
+      <span class="num">03</span>
+      <div class="icon">📊</div>
+      <h3>Personal Portfolio</h3>
+      <p>A responsive personal portfolio website that I designed and built to showcase my skills, projects and contact details in a clean, easy-to-navigate layout.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <span class="go">View on GitHub</span>
+    </a>
+
+    <a class="glass project reveal" href="https://github.com/monikamadesh/hr-attrition-analysis" target="_blank" rel="noopener">
+      <span class="num">04</span>
+      <div class="icon">📊</div>
+      <h3>Digital Mental Health & Psychological Support System for Students </h3>
+      <p>Built a full-stack mental health web app with AI chatbot, face/voice sentiment analysis, mental health assessment, gamification, and tree
+chart based result visualization.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python (Flask/Django) </span></div>
+      <span class="go">View on GitHub</span>
+    </a>
+
+
+    
+
+  </div>
+</section>
+
+<!-- ========== INTERNSHIPS ========== -->
+<section id="internships">
+  <h2 class="title reveal">My <span>Internships</span></h2>
+  <div class="timeline">
+
+    <div class="t-item reveal">
+      <div class="glass">
+        <span class="date">Jun 21 2025 - Jul 6 2025</span>
+        <h3>Data Analyst Intern</h3>
+        <div class="company">Nurture Infotech</div>
+        <ul>
+          <li>Cleaned and analyzed datasets using Python and SQL.</li>
+          <li>Built dashboards in Power BI to track key metrics.</li>
+          <li>Presented insights to the team.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="t-item reveal">
+      <div class="glass">
+        <span class="date">Jun 04 2026 - Jun 25 2026</span>
+        <h3>Power BI Intern</h3>
+        <div class="company">NoviTech R&D Private Limited</div>
+        <ul>
+          <li>Developed interactive dashboards using Power BI and Tableau.</li>
+          <li>Collaborated with the team to gather requirements and implement solutions.</li>
+          <li>Tools: Power BI, Tableau</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== CERTIFICATIONS ========== -->
+<section id="certifications">
+  <h2 class="title reveal">My <span>Certifications</span></h2>
+  <div class="cert-grid">
+
+    <!-- 👇 href la certificate link (Coursera / Google Drive / LinkedIn) podunga -->
+     <a class="glass cert reveal" href="https://drive.google.com/file/d/1laIDDzX4ThDDpdG-vYcH7b5MqSoo2K0J/view?usp=drive_link" target="_blank" rel="noopener">
+      <div class="icon">🎓</div>
+      <h3>Data Analytics using Power-BI</h3>
+      <div class="issuer">Nandha Engineering College</div>
+      <div class="year">2025</div>
+      <span class="go">View Certificate</span>
+    </a>
+
+    <a class="glass cert reveal" href="https://drive.google.com/file/d/1thuQCnjv_0rYz9XTAz_S5VRVyiftS4Ql/view?usp=drive_link" target="_blank" rel="noopener">
+      <div class="icon">🎓</div>
+      <h3>Smart India Hackathon</h3>
+      <div class="issuer">Govt. of India</div>
+      <div class="year">2025</div>
+      <span class="go">View Certificate</span>
+    </a>
+
+    <a class="glass cert reveal" href="https://drive.google.com/file/d/1cKACAO6eOqIXaLwP4147Z300-FKVRhWe/view?usp=drive_link" target="_blank" rel="noopener">
+      <div class="icon">🏅</div>
+      <h3>Human Computer Interaction</h3>
+      <div class="issuer">NPTEL Certification</div>
+      <div class="year">2026</div>
+      <span class="go">View Certificate</span>
+    </a>
+
+    <a class="glass cert reveal" href="https://drive.google.com/file/d/1g4kJZ067Ot8S-zCOqSCVh1NNiqJwSuHk/view?usp=drive_link" target="_blank" rel="noopener">
+      <div class="icon">🎓</div>
+      <h3>MERN FullStack Developer</h3>
+      <div class="issuer">Yellow matrics</div>
+      <div class="year">2026</div>
+      <span class="go">View Certificate</span>
+    </a>
+    
+    <a class="glass cert reveal" href="https://drive.google.com/file/d/18TKVEBAcmdZrcv1zEGs_vtFtZfLNYeRg/view?usp=drive_link" target="_blank" rel="noopener">
+      <div class="icon">🎓</div>
+      <h3>UI/UX Design</h3>
+      <div class="issuer">Pep Softwares</div>
+      <div class="year">2024</div>
+      <span class="go">View Certificate</span>
+    </a>
+    
+
+  </div>
+</section>
+
+<!-- ========== RESUME ========== -->
+<section id="resume">
+  <h2 class="title reveal">My <span>Resume</span></h2>
+  <div class="resume-wrap reveal">
+    <div class="resume-box" id="resumeBox">
+      <div class="doc">📄</div>
+      <h3>Click to view my Resume</h3>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Resume popup -->
+<div class="modal" id="resumeModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong>My Resume</strong>
+      <div class="actions">
+        <!-- 👇 resume.pdf nu name la same folder la vechuka -->
+        <a href="resume.pdf" download>⬇ Download</a>
+        <button class="close" id="closeModal">&times;</button>
+      </div>
+    </div>
+    <iframe src="resume.pdf" title="Resume"></iframe>
+  </div>
+</div>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="contact">
+  <h2 class="title reveal">Get In <span>Touch</span></h2>
+  <p class="reveal">I'm currently open to internships and entry-level opportunities. If you think I'd be a good fit for your team, feel free to reach out!</p>
+  <a class="btn reveal" href="mailto:monikamadesh7@gmail.com">Say Hello 👋</a>
+  <div class="socials reveal">
+    <a href="https://github.com/Monikamadesh" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/monikamadesh07" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://mail.google.com/mail/u/0/?fs=1&to=monikamadesh7@gmail.com" target="_blank" rel="noopener">Email</a>
+  </div>
+</section>
+
+<footer>© 2026 Monika Madhesh. All rights reserved.</footer>
+
+<script>
+  // Theme switch (blue <-> green)
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved === 'green') root.setAttribute('data-theme', 'green');
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const isGreen = root.getAttribute('data-theme') === 'green';
+    if (isGreen) { root.removeAttribute('data-theme'); localStorage.setItem('theme', 'blue'); }
+    else { root.setAttribute('data-theme', 'green'); localStorage.setItem('theme', 'green'); }
+  });
+
+  // Typing effect - roles ah neenga maathikalam
+  const roles = ['Data Analyst', 'Power BI Developer', 'SQL Enthusiast', 'Problem Solver'];
+  const el = document.getElementById('typing');
+  let r = 0, c = 0, del = false;
+  (function type() {
+    const word = roles[r];
+    el.textContent = word.substring(0, c);
+    if (!del && c < word.length) c++;
+    else if (!del) { del = true; return setTimeout(type, 1400); }
+    else if (c > 0) c--;
+    else { del = false; r = (r + 1) % roles.length; }
+    setTimeout(type, del ? 50 : 110);
+  })();
+
+  // Resume modal
+  const modal = document.getElementById('resumeModal');
+  document.getElementById('resumeBox').onclick = () => modal.classList.add('open');
+  document.getElementById('closeModal').onclick = () => modal.classList.remove('open');
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+</script>
+</body>
+</html>
